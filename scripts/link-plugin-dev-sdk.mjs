@@ -78,7 +78,8 @@ export function linkSdkInto(packageDir) {
   try {
     const stat = lstatSync(linkTarget);
     if (stat.isSymbolicLink()) {
-      if (readlinkSync(linkTarget) === relativeSdkDir) {
+      // Windows junctions read back as absolute paths, so compare resolved targets.
+      if (resolve(scopeDir, readlinkSync(linkTarget).replace(/^\\\\\?\\/, "")) === resolve(sdkDir)) {
         // Already linked to the in-repo SDK; nothing to do.
         return false;
       }
@@ -93,6 +94,12 @@ export function linkSdkInto(packageDir) {
     if (error?.code !== "ENOENT") throw error;
   }
 
-  symlinkSync(relativeSdkDir, linkTarget, "dir");
+  // Directory symlinks on Windows need Developer Mode or an elevated shell.
+  // Junctions work for every user, so use them there.
+  if (process.platform === "win32") {
+    symlinkSync(resolve(sdkDir), linkTarget, "junction");
+  } else {
+    symlinkSync(relativeSdkDir, linkTarget, "dir");
+  }
   return true;
 }

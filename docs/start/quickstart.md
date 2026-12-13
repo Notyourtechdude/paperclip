@@ -27,6 +27,8 @@ npx paperclipai run
 
 For contributors working on Paperclip itself. Prerequisites: Node.js 24.11+ and pnpm 9+.
 
+On Windows 11, see [Windows 11](/start/windows) for a one-command PowerShell setup.
+
 Clone the repository, then:
 
 ```sh

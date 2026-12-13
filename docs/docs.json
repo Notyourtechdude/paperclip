@@ -29,6 +29,7 @@
             "pages": [
               "start/what-is-paperclip",
               "start/quickstart",
+              "start/windows",
               "start/core-concepts",
               "start/architecture"
             ]

@@ -361,6 +361,17 @@ npx paperclipai@latest onboard --yes
 
 The CLI runs from npm's cache; your instance configuration and data persist locally.
 
+### Windows 11
+
+To clone and run from source natively on Windows 11, open a normal (not Administrator) PowerShell window in the cloned repo and run:
+
+```powershell
+Set-ExecutionPolicy -Scope Process Bypass -Force
+.\scripts\setup-windows.ps1 -Start
+```
+
+It installs any missing Git, Node.js 24 and Visual C++ runtime with winget, configures Git for long paths and LF line endings, installs dependencies, and starts Paperclip at http://localhost:3100. See [docs/start/windows.md](docs/start/windows.md) for details and troubleshooting.
+
 See the [installation guide](https://docs.paperclip.ing/reference/cli/installation/) for managed installs, pinned versions, canary and git-ref installs, updates, rollback, service management, and uninstalling.
 
 For an isolated manual test instance that is already initialized with a CEO
